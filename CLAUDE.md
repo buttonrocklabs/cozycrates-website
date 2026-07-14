@@ -22,7 +22,7 @@
 
 ## Organization Identity
 
-**Cozy Crates** is a 501(c)(3) nonprofit founded by **Lily Falconer** (Greg Falconer's daughter) that provides comfort crates to children affected by natural disasters. Based in Lewisville, Texas.
+**Cozy Crates** is a 501(c)(3) nonprofit founded by **Lily Falconer** (Greg Falconer's daughter) that provides comfort crates to children affected by natural disasters. Based in Lyons, Colorado.
 
 **Mission:** Comfort as many children in need as we can and raise awareness of the emotional impact of natural disasters on children.
 
@@ -30,7 +30,7 @@
 
 **Contact:**
 - Email: contact@cozycrates.org
-- Address: 611 Sword Bridge Drive, Lewisville, Texas 75056
+- Address: 240 Leons Pl, Lyons, CO 80540
 - Social: Facebook, Instagram, LinkedIn, TikTok, Twitter (@cozycratesorg)
 
 ---

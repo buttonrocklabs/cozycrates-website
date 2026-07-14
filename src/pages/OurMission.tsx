@@ -32,11 +32,11 @@ export default function OurMission() {
         </div>
       </section>
 
-      {/* 2023 Goals */}
+      {/* Goals */}
       <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold text-cc-black">
-            2023 Goals
+            Our Goals
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="rounded-lg bg-white p-6 shadow-sm">
@@ -54,10 +54,10 @@ export default function OurMission() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
               </div>
-              <h3 className="font-heading text-xl font-bold">150 Cozy Crates This Year</h3>
+              <h3 className="font-heading text-xl font-bold">150 Cozy Crates a Year</h3>
               <p className="mt-2 text-gray-600">
-                Our goal for the 2023 Season has expanded by 50%! We plan to assemble and
-                distribute 150 Cozy Crates to children affected by natural disasters.
+                We plan to assemble and distribute 150 Cozy Crates to children affected by
+                natural disasters.
               </p>
             </div>
             <div className="rounded-lg bg-white p-6 shadow-sm">
