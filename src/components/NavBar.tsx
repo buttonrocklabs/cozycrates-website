@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "@/assets/images/logo.svg";
+import logoEmblem from "@/assets/images/logo-emblem.svg";
 
 const aboutLinks = [
   { to: "/about-lily", label: "About Lily, Founder" },
@@ -60,15 +60,9 @@ export default function NavBar() {
     <header className="bg-cc-black sticky top-0 z-50">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3" aria-label="Cozy Crates home">
-          <img
-            src={logo}
-            alt=""
-            width={60}
-            height={48}
-            className="h-11 w-auto rounded-md bg-white p-0.5"
-          />
-          <span className="font-heading text-xl font-bold tracking-wide text-white">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Cozy Crates home">
+          <img src={logoEmblem} alt="" className="h-14 w-auto" />
+          <span className="font-brand text-2xl font-bold text-white">
             Cozy Crates
           </span>
         </Link>
@@ -158,7 +152,7 @@ export default function NavBar() {
           />
           <div className="absolute inset-y-0 right-0 flex w-full max-w-xs flex-col overflow-y-auto bg-cc-black shadow-xl">
             <div className="flex items-center justify-between border-b border-cc-gray-dark px-6 py-4">
-              <span className="font-heading text-lg font-bold tracking-wide text-white">
+              <span className="font-brand text-xl font-bold text-white">
                 Cozy Crates
               </span>
               <button
