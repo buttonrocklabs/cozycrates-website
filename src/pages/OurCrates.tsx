@@ -1,6 +1,6 @@
-import closedBox from "@/assets/images/closed-box.jpg";
-import tigerBox from "@/assets/images/tiger-box.jpg";
-import whiteLion from "@/assets/images/white-lion-box.jpg";
+import closedBox from "@/assets/images/closed-box.webp";
+import tigerBox from "@/assets/images/tiger-box.webp";
+import whiteLion from "@/assets/images/white-lion-box.webp";
 
 const items = [
   {
@@ -74,7 +74,7 @@ export default function OurCrates() {
       </section>
 
       {/* Intro */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center">
           <p className="text-lg leading-relaxed text-gray-700">
             We have done our research! There are many amazing charities to donate to that
@@ -87,7 +87,7 @@ export default function OurCrates() {
       </section>
 
       {/* Items grid */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
@@ -107,15 +107,15 @@ export default function OurCrates() {
       </section>
 
       {/* Photo gallery */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold">
             Inside a <span className="text-cc-green">Cozy Crate</span>
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <img src={tigerBox} alt="A Cozy Crate with a tiger stuffed animal" className="rounded-lg shadow-sm" />
-            <img src={whiteLion} alt="A Cozy Crate with a white lion stuffed animal" className="rounded-lg shadow-sm" />
-            <img src={closedBox} alt="A packed Cozy Crate ready for delivery" className="rounded-lg shadow-sm" />
+            <img src={tigerBox} alt="A Cozy Crate with a tiger stuffed animal" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm" />
+            <img src={whiteLion} alt="A Cozy Crate with a white lion stuffed animal" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm" />
+            <img src={closedBox} alt="A packed Cozy Crate ready for delivery" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm" />
           </div>
         </div>
       </section>

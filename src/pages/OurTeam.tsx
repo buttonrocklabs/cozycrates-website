@@ -1,5 +1,5 @@
-import teamAvery from "@/assets/images/team-avery.jpeg";
-import teamCamille from "@/assets/images/team-camille.jpg";
+import teamAvery from "@/assets/images/team-avery.webp";
+import teamCamille from "@/assets/images/team-camille.webp";
 
 const teamMembers = [
   {
@@ -26,7 +26,7 @@ export default function OurTeam() {
   return (
     <>
       {/* Hero banner */}
-      <section className="bg-cc-black py-20 text-center">
+      <section className="bg-cc-black py-16 text-center md:py-24">
         <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
           Our <span className="text-cc-green">Team</span>
         </h1>
@@ -36,7 +36,7 @@ export default function OurTeam() {
       </section>
 
       {/* Team grid */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-5xl px-4">
           <div className="grid gap-10 md:grid-cols-2">
             {teamMembers.map((member) => (
@@ -47,7 +47,9 @@ export default function OurTeam() {
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-72 w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full object-cover object-top"
                 />
                 <div className="p-6">
                   <h2 className="font-heading text-2xl font-bold">{member.name}</h2>

@@ -1,15 +1,15 @@
-import lilyUnloading from "@/assets/images/lily-unloading-truck.jpg";
-import packedTruck from "@/assets/images/packed-truck.jpg";
-import lilyInsideShelter from "@/assets/images/lily-inside-shelter.jpg";
-import lilyInShelter from "@/assets/images/lily-in-shelter.jpg";
-import lilyWithCart from "@/assets/images/lily-with-cart.jpg";
-import redCrossAlt from "@/assets/images/red-cross-by-truck-alt.jpg";
-import ian1 from "@/assets/images/ian-IMG_9224.jpg";
-import ian2 from "@/assets/images/ian-IMG_9230.jpg";
-import ian3 from "@/assets/images/ian-IMG_9238.jpg";
-import ian4 from "@/assets/images/ian-IMG_9244.jpg";
-import ian5 from "@/assets/images/ian-IMG_9253.jpg";
-import ian6 from "@/assets/images/ian-IMG_9262.jpg";
+import lilyUnloading from "@/assets/images/lily-unloading-truck.webp";
+import packedTruck from "@/assets/images/packed-truck.webp";
+import lilyInsideShelter from "@/assets/images/lily-inside-shelter.webp";
+import lilyInShelter from "@/assets/images/lily-in-shelter.webp";
+import lilyWithCart from "@/assets/images/lily-with-cart.webp";
+import redCrossAlt from "@/assets/images/red-cross-by-truck-alt.webp";
+import ian1 from "@/assets/images/ian-IMG_9224.webp";
+import ian2 from "@/assets/images/ian-IMG_9230.webp";
+import ian3 from "@/assets/images/ian-IMG_9238.webp";
+import ian4 from "@/assets/images/ian-IMG_9244.webp";
+import ian5 from "@/assets/images/ian-IMG_9253.webp";
+import ian6 from "@/assets/images/ian-IMG_9262.webp";
 
 const galleryImages = [
   { src: packedTruck, alt: "Packed truck and U-Haul ready for the trip to Florida" },
@@ -41,7 +41,7 @@ export default function OurResponse() {
       </section>
 
       {/* Hurricane Ian story */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-2 font-heading text-3xl font-bold">
             Hurricane Ian <span className="text-cc-green">Response</span>
@@ -83,7 +83,7 @@ export default function OurResponse() {
       </section>
 
       {/* Photo gallery */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold">
             Photo <span className="text-cc-green">Gallery</span>
@@ -94,6 +94,8 @@ export default function OurResponse() {
                 key={i}
                 src={img.src}
                 alt={img.alt}
+                loading="lazy"
+                decoding="async"
                 className="h-64 w-full rounded-lg object-cover shadow-sm"
               />
             ))}

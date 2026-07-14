@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import redCross from "@/assets/images/red-cross-by-truck.jpg";
+import redCross from "@/assets/images/red-cross-by-truck.webp";
 
 export default function OurMission() {
   return (
@@ -16,7 +16,7 @@ export default function OurMission() {
       </section>
 
       {/* Mission content */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <p className="text-lg leading-relaxed text-gray-700">
             Cozy Crates is a legal, nonprofit 501(c)(3) charitable organization that serves to
@@ -33,7 +33,7 @@ export default function OurMission() {
       </section>
 
       {/* 2023 Goals */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold text-cc-black">
             2023 Goals
@@ -88,7 +88,7 @@ export default function OurMission() {
       </section>
 
       {/* Volunteer call */}
-      <section className="bg-cc-black py-16 text-center">
+      <section className="bg-cc-black py-12 text-center md:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="font-heading text-3xl font-bold text-white">
             We Need <span className="text-cc-green">Volunteers!</span>
