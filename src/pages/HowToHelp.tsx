@@ -1,5 +1,11 @@
 import { useState } from "react";
 
+const impactStats = [
+  { value: "100", label: "Crates delivered to Hurricane Ian survivors" },
+  { value: "2,500 mi", label: "Round-trip response to reach Florida shelters" },
+  { value: "100%", label: "Focused on children's emotional comfort" },
+];
+
 export default function HowToHelp() {
   const [formData, setFormData] = useState({
     name: "",
@@ -19,38 +25,55 @@ export default function HowToHelp() {
   return (
     <>
       {/* Hero banner */}
-      <section className="bg-cc-black py-20 text-center">
+      <section className="bg-cc-black py-16 text-center md:py-24">
         <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
           How to <span className="text-cc-green">Help</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-gray-400">
+        <p className="mx-auto mt-4 max-w-2xl px-4 text-gray-400">
           Every contribution helps us bring comfort and hope to children in need
         </p>
       </section>
 
-      {/* Donation options */}
-      <section className="bg-white py-16">
+      {/* Impact band */}
+      <section className="bg-cc-off-white py-12 md:py-16">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="mb-8 text-center font-heading text-3xl font-bold">
+          <div className="grid gap-8 text-center sm:grid-cols-3">
+            {impactStats.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-heading text-4xl font-bold text-cc-green-dark md:text-5xl">
+                  {stat.value}
+                </p>
+                <p className="mx-auto mt-2 max-w-xs text-sm text-gray-600">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ways to support */}
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="mb-3 text-center font-heading text-3xl font-bold">
             Ways to <span className="text-cc-green">Support</span>
           </h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center text-gray-700">
-            We are actively preparing for hurricane season with an ambitious expansion goal. We
-            plan to assemble 150 boxes containing activity books, blankets, toys, backpacks and
-            other items to reach more children in affected communities.
+          <p className="mx-auto mb-12 max-w-3xl text-center text-gray-700">
+            We are actively preparing for hurricane season, assembling crates full of blankets,
+            toys, backpacks and activity books to reach more children in affected communities.
+            Here are three ways you can help right now.
           </p>
 
-          <div className="mx-auto max-w-lg">
-            {/* GoFundMe */}
-            <div className="rounded-lg border border-gray-200 p-8 text-center transition-shadow hover:shadow-md">
+          <div className="grid gap-6 md:grid-cols-3">
+            {/* Donate */}
+            <div className="flex flex-col rounded-lg border border-gray-200 p-8 text-center transition-shadow hover:shadow-md">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cc-green-light">
                 <svg className="h-8 w-8 text-cc-green-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
-              <h3 className="font-heading text-xl font-bold">GoFundMe</h3>
-              <p className="mt-3 text-sm text-gray-600">
-                Support our campaign on GoFundMe
+              <h3 className="font-heading text-xl font-bold">Donate</h3>
+              <p className="mt-3 flex-1 text-sm text-gray-600">
+                Give directly through our GoFundMe campaign. Every dollar funds comfort crates for
+                children in crisis.
               </p>
               <a
                 href="https://gofund.me/bee1cc79e"
@@ -62,12 +85,60 @@ export default function HowToHelp() {
               </a>
             </div>
 
+            {/* Make blankets */}
+            <div className="flex flex-col rounded-lg border border-gray-200 p-8 text-center transition-shadow hover:shadow-md">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cc-green-light">
+                <svg className="h-8 w-8 text-cc-green-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <h3 className="font-heading text-xl font-bold">Make Blankets</h3>
+              <p className="mt-3 flex-1 text-sm text-gray-600">
+                Gather your group and make the hand-tied blankets that go in every crate. Our
+                no-sew instructions make it easy, no sewing required.
+              </p>
+              <a
+                href="/cozy-crates-no-sew-blanket.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block rounded bg-cc-green px-6 py-2.5 font-heading font-bold text-cc-black transition-colors hover:bg-cc-green-dark"
+              >
+                Get the Instructions
+              </a>
+              <a
+                href="mailto:cozycratesorg@gmail.com"
+                className="mt-3 text-sm text-cc-green-dark hover:underline"
+              >
+                Email us to volunteer
+              </a>
+            </div>
+
+            {/* Mail a gift */}
+            <div className="flex flex-col rounded-lg border border-gray-200 p-8 text-center transition-shadow hover:shadow-md">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cc-green-light">
+                <svg className="h-8 w-8 text-cc-green-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 className="font-heading text-xl font-bold">Send a Gift or Check</h3>
+              <p className="mt-3 flex-1 text-sm text-gray-600">
+                Mail new supplies or a check and we will pack them into crates for children
+                affected by the next disaster.
+              </p>
+              <p className="mt-6 text-sm font-medium text-gray-700">
+                Cozy Crates
+                <br />
+                611 Sword Bridge Drive
+                <br />
+                Lewisville, Texas 75056
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact form */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-2xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold">
             Leave a <span className="text-cc-green">Message!</span>
