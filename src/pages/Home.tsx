@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import heroImg from "@/assets/images/hero-bg.jpeg";
-import closedBox from "@/assets/images/closed-box.jpg";
-import redCross from "@/assets/images/red-cross-by-truck.jpg";
+import heroImg from "@/assets/images/hero-bg.webp";
+import closedBox from "@/assets/images/closed-box.webp";
+import redCross from "@/assets/images/red-cross-by-truck.webp";
 
 export default function Home() {
   return (
@@ -37,7 +37,7 @@ export default function Home() {
       </section>
 
       {/* About preview */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
@@ -64,6 +64,8 @@ export default function Home() {
             <img
               src={closedBox}
               alt="A Cozy Crate packed and ready for delivery"
+              loading="lazy"
+              decoding="async"
               className="rounded-lg shadow-lg"
             />
           </div>
@@ -71,15 +73,10 @@ export default function Home() {
       </section>
 
       {/* Mission preview */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-10 md:grid-cols-2">
-            <img
-              src={redCross}
-              alt="Cozy Crates delivery at a Red Cross shelter"
-              className="rounded-lg shadow-lg"
-            />
-            <div>
+            <div className="md:order-2">
               <h2 className="font-heading text-3xl font-bold text-cc-black md:text-4xl">
                 Our Mission
               </h2>
@@ -96,12 +93,19 @@ export default function Home() {
                 Learn More
               </Link>
             </div>
+            <img
+              src={redCross}
+              alt="Cozy Crates delivery at a Red Cross shelter"
+              loading="lazy"
+              decoding="async"
+              className="rounded-lg shadow-lg md:order-1"
+            />
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-cc-black py-16 text-center">
+      <section className="bg-cc-black py-12 text-center md:py-20">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="font-heading text-3xl font-bold text-white md:text-4xl">
             Help Us <span className="text-cc-green">Make a Difference</span>

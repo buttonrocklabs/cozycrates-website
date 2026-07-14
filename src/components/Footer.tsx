@@ -51,7 +51,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="bg-cc-black text-gray-400">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:py-20">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Contact */}
           <div>
@@ -59,7 +59,7 @@ export default function Footer() {
               Contact Us
             </h3>
             <p className="mb-1">
-              <a href="mailto:contact@cozycrates.org" className="hover:text-cc-green transition-colors">
+              <a href="mailto:contact@cozycrates.org" className="inline-block py-1 hover:text-cc-green transition-colors">
                 contact@cozycrates.org
               </a>
             </p>
@@ -72,16 +72,16 @@ export default function Footer() {
             <h3 className="mb-4 font-heading text-lg font-bold uppercase tracking-wider text-white">
               Quick Links
             </h3>
-            <div className="flex flex-col gap-2">
-              <Link to="/our-mission" className="text-sm hover:text-cc-green transition-colors">Our Mission</Link>
-              <Link to="/our-crates" className="text-sm hover:text-cc-green transition-colors">Our Crates</Link>
-              <Link to="/our-response" className="text-sm hover:text-cc-green transition-colors">Our Response</Link>
-              <Link to="/how-to-help" className="text-sm hover:text-cc-green transition-colors">How to Help</Link>
+            <div className="flex flex-col">
+              <Link to="/our-mission" className="w-fit py-2 text-sm hover:text-cc-green transition-colors">Our Mission</Link>
+              <Link to="/our-crates" className="w-fit py-2 text-sm hover:text-cc-green transition-colors">Our Crates</Link>
+              <Link to="/our-response" className="w-fit py-2 text-sm hover:text-cc-green transition-colors">Our Response</Link>
+              <Link to="/how-to-help" className="w-fit py-2 text-sm hover:text-cc-green transition-colors">How to Help</Link>
               <a
                 href="/cozy-crates-no-sew-blanket.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm hover:text-cc-green transition-colors"
+                className="w-fit py-2 text-sm hover:text-cc-green transition-colors"
               >
                 How To Make A No-Sew Blanket (PDF)
               </a>
@@ -93,14 +93,14 @@ export default function Footer() {
             <h3 className="mb-4 font-heading text-lg font-bold uppercase tracking-wider text-white">
               Connect With Us
             </h3>
-            <div className="flex gap-4">
+            <div className="-ml-2 flex flex-wrap gap-1">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 transition-colors hover:text-cc-green"
+                  className="flex h-11 w-11 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-cc-gray-dark hover:text-cc-green"
                   aria-label={social.name}
                 >
                   {social.icon}

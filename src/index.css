@@ -24,6 +24,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: var(--font-body);
   color: var(--color-cc-black);
@@ -38,4 +44,32 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+}
+
+/* Visible keyboard focus for all interactive elements */
+:focus-visible {
+  outline: 3px solid var(--color-cc-green-dark);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Skip-to-content link (visible only when focused) */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-cc-green);
+  color: var(--color-cc-black);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 0.25rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }

@@ -1,8 +1,12 @@
+import posterHome from "@/assets/images/poster-home-video.webp";
+import posterHawktv from "@/assets/images/poster-hawktv.webp";
+import posterCozycrates from "@/assets/images/poster-cozycrates.webp";
+
 export default function Media() {
   return (
     <>
       {/* Hero banner */}
-      <section className="bg-cc-black py-20 text-center">
+      <section className="bg-cc-black py-16 text-center md:py-24">
         <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
           <span className="text-cc-green">Media</span>
         </h1>
@@ -12,7 +16,7 @@ export default function Media() {
       </section>
 
       {/* Press coverage */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-8 font-heading text-3xl font-bold">
             Press <span className="text-cc-green">Coverage</span>
@@ -63,7 +67,7 @@ export default function Media() {
       </section>
 
       {/* Video */}
-      <section className="bg-cc-off-white py-16">
+      <section className="bg-cc-off-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className="mb-8 text-center font-heading text-3xl font-bold">
             Video <span className="text-cc-green">Coverage</span>
@@ -71,9 +75,10 @@ export default function Media() {
           <div className="space-y-10">
             <div>
               <video
-                className="w-full rounded-lg shadow-lg"
+                className="aspect-video w-full rounded-lg bg-cc-black shadow-lg"
                 controls
-                preload="metadata"
+                preload="none"
+                poster={posterHome}
                 playsInline
               >
                 <source
@@ -89,9 +94,10 @@ export default function Media() {
 
             <div>
               <video
-                className="w-full rounded-lg shadow-lg"
+                className="aspect-video w-full rounded-lg bg-cc-black shadow-lg"
                 controls
-                preload="metadata"
+                preload="none"
+                poster={posterHawktv}
                 playsInline
               >
                 <source
@@ -101,15 +107,16 @@ export default function Media() {
                 Your browser does not support the video tag.
               </video>
               <p className="mt-4 text-center text-sm text-gray-600">
-                HawkTV Segment — November 4, 2022
+                HawkTV Segment (November 4, 2022)
               </p>
             </div>
 
             <div>
               <video
-                className="w-full rounded-lg shadow-lg"
+                className="aspect-video w-full rounded-lg bg-cc-black shadow-lg"
                 controls
-                preload="metadata"
+                preload="none"
+                poster={posterCozycrates}
                 playsInline
               >
                 <source
@@ -127,7 +134,7 @@ export default function Media() {
       </section>
 
       {/* Press kit */}
-      <section className="bg-white py-16">
+      <section className="bg-white py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center">
           <h2 className="font-heading text-3xl font-bold">
             Press <span className="text-cc-green">Kit</span>
