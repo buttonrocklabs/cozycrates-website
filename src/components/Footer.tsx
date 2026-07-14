@@ -63,8 +63,8 @@ export default function Footer() {
                 contact@cozycrates.org
               </a>
             </p>
-            <p className="text-sm">611 Sword Bridge Drive</p>
-            <p className="text-sm">Lewisville, Texas 75056</p>
+            <p className="text-sm">240 Leons Pl</p>
+            <p className="text-sm">Lyons, CO 80540</p>
           </div>
 
           {/* Quick Links */}

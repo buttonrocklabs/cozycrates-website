@@ -1,11 +1,7 @@
-import teamAvery from "@/assets/images/team-avery.webp";
-import teamCamille from "@/assets/images/team-camille.webp";
-
 const teamMembers = [
   {
     name: "Avery",
     role: "Marketing Strategist",
-    image: teamAvery,
     bio: "Avery Dyer is a 17-year-old senior at Hebron High School. She serves as band officer, section leader, and head of media for Hebron Band. She holds National Honor Society membership and leads Hebron's Hands of Hope club.",
     mission:
       "Through working with Cozy Crates, she hopes to improve even more hurricane-impacted families' lives on a broader spectrum.",
@@ -14,7 +10,6 @@ const teamMembers = [
   {
     name: "Camille",
     role: "Content Creator",
-    image: teamCamille,
     bio: "Camille Jones is a 17-year-old senior at Hebron High School. She serves as Social Officer on the drill team (Silver Wings), and is a member of Student Council and Key Club.",
     mission:
       "Through working with Cozy Crates, she hopes to return a sense of normalcy and comfort to the kids impacted by natural disasters.",
@@ -44,13 +39,12 @@ export default function OurTeam() {
                 key={member.name}
                 className="overflow-hidden rounded-lg bg-cc-off-white shadow-sm"
               >
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square w-full object-cover object-top"
-                />
+                {/* Interim monogram until real headshots are provided */}
+                <div className="flex aspect-square w-full items-center justify-center bg-cc-green-light">
+                  <span className="font-heading text-8xl font-bold text-cc-green-dark">
+                    {member.name.charAt(0)}
+                  </span>
+                </div>
                 <div className="p-6">
                   <h2 className="font-heading text-2xl font-bold">{member.name}</h2>
                   <p className="font-heading text-sm font-medium uppercase tracking-wider text-cc-green-dark">

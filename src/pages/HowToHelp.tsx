@@ -13,13 +13,26 @@ export default function HowToHelp() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // In production, integrate with a form service like Formspree or Netlify Forms
+    // Interim: open the user's mail app pre-filled. A real submit endpoint
+    // (Formspree / Pages Function + email API) is tracked as CC-16.
     const mailto = `mailto:contact@cozycrates.org?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${encodeURIComponent(formData.email)}`;
     window.location.href = mailto;
     setSubmitted(true);
+  }
+
+  function handleCopy() {
+    const text = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    navigator.clipboard
+      ?.writeText(text)
+      .then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   }
 
   return (
@@ -128,9 +141,9 @@ export default function HowToHelp() {
               <p className="mt-6 text-sm font-medium text-gray-700">
                 Cozy Crates
                 <br />
-                611 Sword Bridge Drive
+                240 Leons Pl
                 <br />
-                Lewisville, Texas 75056
+                Lyons, CO 80540
               </p>
             </div>
           </div>
@@ -150,12 +163,24 @@ export default function HowToHelp() {
                 Thank you for reaching out!
               </p>
               <p className="mt-2 text-gray-700">
-                Your email client should have opened with your message. If not, please email us
-                directly at{" "}
-                <a href="mailto:contact@cozycrates.org" className="underline">
+                Your email app should have opened with your message ready to send. If it didn't,
+                copy your message below and send it to us directly.
+              </p>
+              <div className="mt-5 flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="rounded bg-cc-green px-6 py-2.5 font-heading font-bold text-cc-black transition-colors hover:bg-cc-green-dark"
+                >
+                  {copied ? "Copied!" : "Copy my message"}
+                </button>
+                <a
+                  href="mailto:contact@cozycrates.org"
+                  className="text-sm font-medium text-cc-green-dark hover:underline"
+                >
                   contact@cozycrates.org
                 </a>
-              </p>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -214,7 +239,7 @@ export default function HowToHelp() {
                 contact@cozycrates.org
               </a>
             </p>
-            <p className="mt-1">611 Sword Bridge Drive, Lewisville, Texas 75056</p>
+            <p className="mt-1">240 Leons Pl, Lyons, CO 80540</p>
           </div>
         </div>
       </section>
