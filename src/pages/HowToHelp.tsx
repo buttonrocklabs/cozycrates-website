@@ -1,4 +1,19 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// Turnstile is optional: set VITE_TURNSTILE_SITEKEY at build time together with
+// TURNSTILE_SECRET on the Pages project. Set both or neither.
+const TURNSTILE_SITEKEY = (import.meta as unknown as { env: Record<string, string | undefined> }).env
+  .VITE_TURNSTILE_SITEKEY;
+
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id?: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 const impactStats = [
   { value: "100", label: "Crates delivered to Hurricane Ian survivors" },
@@ -12,27 +27,72 @@ export default function HowToHelp() {
     email: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [honeypot, setHoneypot] = useState("");
+  const [tsToken, setTsToken] = useState("");
+  const tsBox = useRef<HTMLDivElement>(null);
+  const tsId = useRef<string | undefined>(undefined);
 
-  function handleSubmit(e: React.FormEvent) {
+  useEffect(() => {
+    if (!TURNSTILE_SITEKEY || status === "sent") return;
+    function mount() {
+      if (!window.turnstile || !tsBox.current || tsId.current) return;
+      tsId.current = window.turnstile.render(tsBox.current, {
+        sitekey: TURNSTILE_SITEKEY,
+        callback: (t: string) => setTsToken(t),
+        "expired-callback": () => setTsToken(""),
+        "error-callback": () => setTsToken(""),
+      });
+    }
+    if (window.turnstile) {
+      mount();
+      return;
+    }
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.async = true;
+    sc.onload = mount;
+    document.head.appendChild(sc);
+  }, [status]);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Interim: open the user's mail app pre-filled. A real submit endpoint
-    // (Formspree / Pages Function + email API) is tracked as CC-16.
-    const mailto = `mailto:contact@cozycrates.org?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${encodeURIComponent(formData.email)}`;
-    window.location.href = mailto;
-    setSubmitted(true);
-  }
-
-  function handleCopy() {
-    const text = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
-    navigator.clipboard
-      ?.writeText(text)
-      .then(() => {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+    if (status === "sending") return;
+    if (TURNSTILE_SITEKEY && !tsToken) {
+      setError("Please wait for the spam check to finish, then try again.");
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    setFieldErrors({});
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...formData, website: honeypot, "cf-turnstile-response": tsToken }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        fields?: Record<string, string>;
+      };
+      if (res.ok && body.ok) {
+        setStatus("sent");
+        return;
+      }
+      setFieldErrors(body.fields ?? {});
+      setError(body.error ?? "Something went wrong. Please try again.");
+    } catch {
+      setError("We could not reach the server. Check your connection and try again.");
+    }
+    if (TURNSTILE_SITEKEY) {
+      window.turnstile?.reset(tsId.current);
+      setTsToken("");
+    }
+    setStatus("error");
   }
 
   return (
@@ -157,33 +217,30 @@ export default function HowToHelp() {
             Leave a <span className="text-cc-green">Message!</span>
           </h2>
 
-          {submitted ? (
+          {status === "sent" ? (
             <div className="rounded-lg bg-cc-green-light p-8 text-center">
               <p className="font-heading text-xl font-bold text-cc-green-dark">
                 Thank you for reaching out!
               </p>
               <p className="mt-2 text-gray-700">
-                Your email app should have opened with your message ready to send. If it didn't,
-                copy your message below and send it to us directly.
+                We received your message. Thank you for supporting Cozy Crates.
               </p>
-              <div className="mt-5 flex flex-col items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="rounded bg-cc-green px-6 py-2.5 font-heading font-bold text-cc-black transition-colors hover:bg-cc-green-dark"
-                >
-                  {copied ? "Copied!" : "Copy my message"}
-                </button>
-                <a
-                  href="mailto:contact@cozycrates.org"
-                  className="text-sm font-medium text-cc-green-dark hover:underline"
-                >
-                  contact@cozycrates.org
-                </a>
-              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate>
+            <fieldset disabled={status === "sending"} className="m-0 min-w-0 space-y-6 border-0 p-0">
+              {/* Honeypot: hidden from people, filled by bots */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="website">Leave this field empty</label>
+                <input
+                  type="text"
+                  id="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div>
                 <label htmlFor="name" className="mb-1 block text-sm font-medium text-gray-700">
                   Name
@@ -195,7 +252,9 @@ export default function HowToHelp() {
                   className="w-full rounded border border-gray-300 px-4 py-3 focus:border-cc-green focus:outline-none focus:ring-1 focus:ring-cc-green"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  aria-invalid={!!fieldErrors.name}
                 />
+                {fieldErrors.name && <p className="mt-1 text-sm text-red-700">{fieldErrors.name}</p>}
               </div>
               <div>
                 <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
@@ -208,7 +267,9 @@ export default function HowToHelp() {
                   className="w-full rounded border border-gray-300 px-4 py-3 focus:border-cc-green focus:outline-none focus:ring-1 focus:ring-cc-green"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  aria-invalid={!!fieldErrors.email}
                 />
+                {fieldErrors.email && <p className="mt-1 text-sm text-red-700">{fieldErrors.email}</p>}
               </div>
               <div>
                 <label htmlFor="message" className="mb-1 block text-sm font-medium text-gray-700">
@@ -221,14 +282,28 @@ export default function HowToHelp() {
                   className="w-full rounded border border-gray-300 px-4 py-3 focus:border-cc-green focus:outline-none focus:ring-1 focus:ring-cc-green"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  aria-invalid={!!fieldErrors.message}
                 />
+                {fieldErrors.message && <p className="mt-1 text-sm text-red-700">{fieldErrors.message}</p>}
               </div>
+              {TURNSTILE_SITEKEY && <div ref={tsBox} />}
+              {status === "error" && (
+                <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                  {error} You can also email us at{" "}
+                  <a href="mailto:contact@cozycrates.org" className="font-medium underline">
+                    contact@cozycrates.org
+                  </a>
+                  .
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full rounded bg-cc-green py-3 font-heading text-lg font-bold text-cc-black transition-colors hover:bg-cc-green-dark"
+                disabled={status === "sending"}
+                className="w-full rounded bg-cc-green py-3 font-heading text-lg font-bold text-cc-black transition-colors hover:bg-cc-green-dark disabled:opacity-60"
               >
-                Send Message
+                {status === "sending" ? "Sending..." : "Send Message"}
               </button>
+            </fieldset>
             </form>
           )}
 
