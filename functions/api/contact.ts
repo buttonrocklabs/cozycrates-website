@@ -30,11 +30,20 @@ export const onRequestPost = async ({
   request: Request;
   env: Env;
 }): Promise<Response> => {
-  let data: Record<string, unknown>;
+  let parsed: unknown;
   try {
-    data = (await request.json()) as Record<string, unknown>;
+    parsed = await request.json();
   } catch {
     return json({ ok: false, error: "Invalid request." }, 400);
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    return json({ ok: false, error: "Invalid request." }, 400);
+  }
+  const data = parsed as Record<string, unknown>;
+  for (const k of ["name", "email", "message", "website", "cf-turnstile-response"]) {
+    if (data[k] !== undefined && typeof data[k] !== "string") {
+      return json({ ok: false, error: "Invalid request." }, 400);
+    }
   }
 
   // Honeypot: bots fill the hidden field. Pretend success, store nothing.
@@ -42,9 +51,9 @@ export const onRequestPost = async ({
     return json({ ok: true });
   }
 
-  const name = String(data.name ?? "").trim();
-  const email = String(data.email ?? "").trim();
-  const message = String(data.message ?? "").trim();
+  const name = ((data.name as string | undefined) ?? "").trim();
+  const email = ((data.email as string | undefined) ?? "").trim();
+  const message = ((data.message as string | undefined) ?? "").trim();
 
   const errors: Record<string, string> = {};
   if (!name) errors.name = "Please enter your name.";
@@ -56,7 +65,7 @@ export const onRequestPost = async ({
   if (Object.keys(errors).length) return json({ ok: false, error: "Please check the form.", fields: errors }, 400);
 
   if (env.TURNSTILE_SECRET) {
-    const token = String(data["cf-turnstile-response"] ?? "");
+    const token = ((data["cf-turnstile-response"] as string | undefined) ?? "");
     const form = new FormData();
     form.append("secret", env.TURNSTILE_SECRET);
     form.append("response", token);

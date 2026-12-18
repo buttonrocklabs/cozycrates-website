@@ -1,4 +1,19 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// Turnstile is optional: set VITE_TURNSTILE_SITEKEY at build time together with
+// TURNSTILE_SECRET on the Pages project. Set both or neither.
+const TURNSTILE_SITEKEY = (import.meta as unknown as { env: Record<string, string | undefined> }).env
+  .VITE_TURNSTILE_SITEKEY;
+
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id?: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 const impactStats = [
   { value: "100", label: "Crates delivered to Hurricane Ian survivors" },
@@ -16,10 +31,40 @@ export default function HowToHelp() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState("");
+  const [tsToken, setTsToken] = useState("");
+  const tsBox = useRef<HTMLDivElement>(null);
+  const tsId = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (!TURNSTILE_SITEKEY || status === "sent") return;
+    function mount() {
+      if (!window.turnstile || !tsBox.current || tsId.current) return;
+      tsId.current = window.turnstile.render(tsBox.current, {
+        sitekey: TURNSTILE_SITEKEY,
+        callback: (t: string) => setTsToken(t),
+        "expired-callback": () => setTsToken(""),
+        "error-callback": () => setTsToken(""),
+      });
+    }
+    if (window.turnstile) {
+      mount();
+      return;
+    }
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    sc.async = true;
+    sc.onload = mount;
+    document.head.appendChild(sc);
+  }, [status]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (status === "sending") return;
+    if (TURNSTILE_SITEKEY && !tsToken) {
+      setError("Please wait for the spam check to finish, then try again.");
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     setError("");
     setFieldErrors({});
@@ -27,7 +72,7 @@ export default function HowToHelp() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...formData, website: honeypot }),
+        body: JSON.stringify({ ...formData, website: honeypot, "cf-turnstile-response": tsToken }),
       });
       const body = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -42,6 +87,10 @@ export default function HowToHelp() {
       setError(body.error ?? "Something went wrong. Please try again.");
     } catch {
       setError("We could not reach the server. Check your connection and try again.");
+    }
+    if (TURNSTILE_SITEKEY) {
+      window.turnstile?.reset(tsId.current);
+      setTsToken("");
     }
     setStatus("error");
   }
@@ -174,11 +223,12 @@ export default function HowToHelp() {
                 Thank you for reaching out!
               </p>
               <p className="mt-2 text-gray-700">
-                We received your message and will reply by email soon.
+                We received your message. Thank you for supporting Cozy Crates.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate>
+            <fieldset disabled={status === "sending"} className="m-0 min-w-0 space-y-6 border-0 p-0">
               {/* Honeypot: hidden from people, filled by bots */}
               <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                 <label htmlFor="website">Leave this field empty</label>
@@ -236,6 +286,7 @@ export default function HowToHelp() {
                 />
                 {fieldErrors.message && <p className="mt-1 text-sm text-red-700">{fieldErrors.message}</p>}
               </div>
+              {TURNSTILE_SITEKEY && <div ref={tsBox} />}
               {status === "error" && (
                 <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
                   {error} You can also email us at{" "}
@@ -252,6 +303,7 @@ export default function HowToHelp() {
               >
                 {status === "sending" ? "Sending..." : "Send Message"}
               </button>
+            </fieldset>
             </form>
           )}
 
