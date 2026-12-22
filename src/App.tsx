@@ -8,6 +8,7 @@ import AboutLily from "./pages/AboutLily";
 import HowToHelp from "./pages/HowToHelp";
 import OurResponse from "./pages/OurResponse";
 import Media from "./pages/Media";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/how-to-help" element={<HowToHelp />} />
         <Route path="/our-response" element={<OurResponse />} />
         <Route path="/media" element={<Media />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
