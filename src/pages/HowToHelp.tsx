@@ -119,7 +119,7 @@ export default function HowToHelp() {
                 Get the Instructions
               </a>
               <a
-                href="mailto:cozycratesorg@gmail.com"
+                href="mailto:contact@cozycrates.org"
                 className="mt-3 text-sm text-cc-green-dark hover:underline"
               >
                 Email us to volunteer

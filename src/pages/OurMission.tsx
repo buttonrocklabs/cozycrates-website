@@ -100,10 +100,10 @@ export default function OurMission() {
           <p className="mt-4 text-gray-400">
             Please email us at{" "}
             <a
-              href="mailto:cozycratesorg@gmail.com"
+              href="mailto:contact@cozycrates.org"
               className="text-cc-green hover:underline"
             >
-              cozycratesorg@gmail.com
+              contact@cozycrates.org
             </a>{" "}
             to help!
           </p>

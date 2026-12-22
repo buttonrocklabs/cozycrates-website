@@ -128,7 +128,8 @@ This website was migrated from **GoDaddy Website Builder** to a self-hosted stat
 ### Build Commands
 ```bash
 npm run dev      # Dev server on port 5173
-npm run build    # Production build to /dist
+npm run typecheck # tsc (CI runs it on PRs and main)
+npm run build    # Typecheck, build to /dist, write per-page HTML, 404.html, sitemap.xml
 npm run preview  # Preview production build locally
 ```
 
@@ -147,7 +148,7 @@ cozycrates-website/
 ├── .claude/
 │   └── launch.json           — Claude Code preview server config
 ├── public/
-│   ├── _redirects            — Cloudflare Pages SPA catch-all (/* → /index.html 200)
+│   ├── robots.txt            — Points crawlers at the generated sitemap.xml
 │   ├── favicon.jpg           — Site favicon
 │   ├── og-image.jpg          — OpenGraph social sharing image (Red Cross by Truck)
 │   └── cozy-crates-no-sew-blanket.pdf  — Downloadable blanket-making instructions
@@ -351,5 +352,6 @@ Token stored at: `~/Library/Preferences/.wrangler/config/default.toml`
 - Mobile responsive required.
 - The /dist output must remain flat and Cloudflare Pages-deployable.
 - All images go in `src/assets/images/` and are imported in components.
-- Static files (PDFs, favicon, OG image, _redirects) go in `public/`.
+- Static files (PDFs, favicon, OG image, robots.txt) go in `public/`.
+- A new route needs an entry in `src/pageMeta.json`, or direct visits to it return the 404 page.
 - Videos are hosted on R2 and referenced by full URL, not stored in repo.
