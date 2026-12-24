@@ -1,6 +1,9 @@
 // CC-16: contact form submit endpoint (Cloudflare Pages Function).
-// Stores each message in KV (binding CONTACT_KV). It never sends email;
-// delivery to an inbox is a pending decision (see PR notes).
+// Delivers each message two ways, using whichever is configured:
+//   KV copy:    binding CONTACT_KV
+//   Inbox mail: secret RESEND_API_KEY + var CONTACT_FROM (a sender on a domain
+//               verified in Resend), sent to contact@cozycrates.org
+// A message counts as received when at least one of the two succeeds.
 // Spam defence: hidden honeypot field always; Cloudflare Turnstile when
 // TURNSTILE_SECRET is set (client sends the token as `cf-turnstile-response`).
 
@@ -11,7 +14,11 @@ interface KVLike {
 interface Env {
   CONTACT_KV?: KVLike;
   TURNSTILE_SECRET?: string;
+  RESEND_API_KEY?: string;
+  CONTACT_FROM?: string;
 }
+
+const CONTACT_TO = "contact@cozycrates.org";
 
 const MAX = { name: 100, email: 254, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -83,19 +90,52 @@ export const onRequestPost = async ({
     }
   }
 
-  if (!env.CONTACT_KV) {
-    return json({ ok: false, error: "Message storage is not configured." }, 503);
+  const canEmail = !!(env.RESEND_API_KEY && env.CONTACT_FROM);
+  if (!env.CONTACT_KV && !canEmail) {
+    return json({ ok: false, error: "Sending messages is not available right now." }, 503);
   }
 
   const id = crypto.randomUUID();
   const receivedAt = new Date().toISOString();
-  try {
-    await env.CONTACT_KV.put(
-      `msg:${receivedAt}:${id}`,
-      JSON.stringify({ id, receivedAt, name, email, message }),
-    );
-  } catch {
-    return json({ ok: false, error: "Could not save your message." }, 500);
+  let delivered = false;
+
+  if (env.CONTACT_KV) {
+    try {
+      await env.CONTACT_KV.put(
+        `msg:${receivedAt}:${id}`,
+        JSON.stringify({ id, receivedAt, name, email, message }),
+      );
+      delivered = true;
+    } catch (err) {
+      console.error("contact: KV put failed", id, err);
+    }
+  }
+
+  if (canEmail) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${env.RESEND_API_KEY}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          from: env.CONTACT_FROM,
+          to: [CONTACT_TO],
+          reply_to: email,
+          subject: `Website message from ${name.replace(/\s+/g, " ")}`,
+          text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        }),
+      });
+      if (res.ok) delivered = true;
+      else console.error("contact: email send failed", id, res.status);
+    } catch (err) {
+      console.error("contact: email send failed", id, err);
+    }
+  }
+
+  if (!delivered) {
+    return json({ ok: false, error: "We could not send your message." }, 502);
   }
   return json({ ok: true });
 };
